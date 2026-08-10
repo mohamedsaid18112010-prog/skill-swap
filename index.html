@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSwap — Learn. Teach. Grow.</title>
+<style>
+:root{
+  --bg:#f6f8fc;--card:#fff;--text:#172033;--muted:#68738a;--primary:#5b5ce2;
+  --primary2:#7c5cff;--line:#e7eaf2;--success:#15956a;--warning:#d98917;
+}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,"Tahoma",sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit} button{cursor:pointer;border:0}
+.nav{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:800;color:var(--primary)} .navlinks{display:flex;gap:24px}
+.navlinks button{background:none;color:var(--muted)} .navlinks button:hover{color:var(--primary)}
+.container{width:min(1120px,92%);margin:auto}.hero{padding:70px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}
+.badge{display:inline-block;background:#eeefff;color:var(--primary);padding:8px 14px;border-radius:30px;font-weight:700;font-size:13px}
+h1{font-size:52px;line-height:1.12;margin:18px 0 15px}.hero p{font-size:19px;line-height:1.8;color:var(--muted)}
+.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;padding:13px 20px;border-radius:12px;font-weight:700}
+.secondary{background:#fff;border:1px solid var(--line);padding:13px 20px;border-radius:12px;font-weight:700}
+.actions{display:flex;gap:12px;margin-top:25px;flex-wrap:wrap}
+.hero-card{background:linear-gradient(145deg,#171b38,#343b79);color:white;border-radius:28px;padding:28px;box-shadow:0 20px 50px #30376b33}
+.progress{height:9px;background:#ffffff24;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:#fff;border-radius:20px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.stat{background:#ffffff12;border:1px solid #ffffff18;border-radius:16px;padding:16px}.stat b{font-size:24px;display:block}
+section{padding:55px 0}.section-title{text-align:center;margin-bottom:30px}.section-title h2{font-size:32px;margin:0 0 8px}.section-title p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #202b4d08}
+.icon{width:45px;height:45px;border-radius:13px;background:#eeefff;color:var(--primary);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.card p{color:var(--muted);line-height:1.7}.tag{display:inline-block;padding:6px 10px;background:#f0f2f8;border-radius:9px;font-size:12px;margin:3px}
+.dashboard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.tabs{display:flex;gap:8px;overflow:auto;margin:22px 0}.tab{background:#f1f3f8;padding:10px 15px;border-radius:10px}.tab.active{background:#e9eaff;color:var(--primary);font-weight:700}
+.profile{display:grid;grid-template-columns:1fr 1fr;gap:18px}.profilebox{background:#f8f9fc;border-radius:16px;padding:18px}.profilebox h3{margin-top:0}
+.skillrow{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.skillrow:last-child{border:0}
+.level{font-weight:700}.good{color:var(--success)}.vgood{color:#4f6fdf}.excellent{color:#7b4ee8}
+.mentor{display:flex;gap:14px;align-items:center}.avatar{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#7c5cff,#48a9ff);color:white;display:grid;place-items:center;font-weight:800}
+.modal{position:fixed;inset:0;background:#11182c88;display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.modal.open{display:flex}
+.modalbox{background:#fff;border-radius:22px;width:min(620px,100%);padding:26px;max-height:90vh;overflow:auto}.close{float:left;background:#f0f2f7;border-radius:10px;padding:7px 11px}
+.option{border:1px solid var(--line);padding:14px;border-radius:12px;margin:10px 0;background:#fff}.option:hover{border-color:var(--primary)}
+.notice{background:#eef9f5;border:1px solid #ccefe2;color:#147653;padding:13px;border-radius:12px;margin:14px 0}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:7px 0 14px}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding:45px 0}.hero h1{font-size:39px}.cards,.profile{grid-template-columns:1fr}.navlinks{display:none}.statgrid{grid-template-columns:1fr 1fr 1fr}}
+
+.clickable{transition:.18s ease;cursor:pointer}.clickable:hover{transform:translateY(-2px);filter:brightness(.98)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#172033;color:#fff;padding:13px 18px;border-radius:12px;box-shadow:0 12px 30px #0002;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="logo">SkillSwap</div>
+  <div class="navlinks">
+    <button onclick="scrollToId('how')">How it works</button>
+    <button onclick="scrollToId('learn')">Learn</button>
+    <button onclick="scrollToId('career')">Career</button><button onclick="scrollToId('companies')">Companies</button>
+  </div>
+  <button class="primary clickable" onclick="openModal('login')">My Profile</button>
+</nav>
+
+<main>
+<section class="hero container">
+  <div>
+    <span class="badge">Turn your skills into opportunities</span>
+    <h1>اتعلم مهارة جديدة<br>بالمهارة اللي عندك.</h1>
+    <p>SkillSwap منصة لتبادل المهارات. اختبر مستواك، اتعلم من أشخاص مناسبين لمستواك، علّم غيرك، وابنِ Profile احترافي يساعد الشركات تكتشف موهبتك.</p>
+    <div class="actions">
+      <button class="primary clickable" onclick="openModal('assessment')">ابدأ اختبار المهارة</button>
+      <button class="secondary clickable" onclick="scrollToId('how')">اعرف أكتر</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div style="color:#bfc5ff">Your learning profile</div>
+    <h2 style="margin:10px 0 5px">Ahmed Mohamed</h2>
+    <p style="color:#d7daf0">English • Good</p>
+    <div style="display:flex;justify-content:space-between;margin:20px 0 7px"><span>Progress</span><b>72%</b></div>
+    <div class="progress"><span style="width:72%"></span></div>
+    <div class="statgrid">
+      <div class="stat"><b>18</b><small>جلسة تعليم</small></div>
+      <div class="stat"><b>26</b><small>جلسة تعلم</small></div>
+      <div class="stat"><b>4.8</b><small>متوسط التقييم</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+<div class="container">
+  <div class="section-title"><h2>إزاي المنصة بتشتغل؟</h2><p>رحلة بسيطة من المهارة لحد فرصة العمل.</p></div>
+  <div class="cards">
+    <div class="card"><div class="icon">🧠</div><h3>1. اختبر مهارتك</h3><p>اعمل Skill Assessment في المجال اللي بتعرفه، وخد مستوى واضح: Good، Very Good أو Excellent.</p></div>
+    <div class="card"><div class="icon">🔄</div><h3>2. بدّل واتعلم</h3><p>استخدم مستواك عشان تتعلم مهارة جديدة من شخص في نفس مستواك، أو ادفع عشان تتعلم من شخص أعلى منك.</p></div>
+    <div class="card"><div class="icon">🚀</div><h3>3. طوّر نفسك</h3><p>علّم غيرك، اجمع تقييمات وساعات تعليم، وأعد الاختبار كل 3 شهور لتحديث مستواك.</p></div>
+  </div>
+</div>
+</section>
+
+<section id="learn">
+<div class="container">
+  <div class="section-title"><h2>اختار طريقة التعلم</h2><p>بما إن مستواك في English هو Good، عندك اختيارين في Programming.</p></div>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🔄</div><h3>اتعلم من نفس مستوايا</h3>
+      <p>جلسات مجانية مع أشخاص حاصلين على <b>Good</b> في اختبار Programming. تقدروا تتبادلوا المعرفة والمهارات.</p>
+      <span class="tag">FREE</span><span class="tag">Same Level</span>
+      <br><button class="primary clickable" style="margin-top:12px" onclick="openModal('sameLevel')">Find Same-Level Learners</button>
+    </div>
+    <div class="card">
+      <div class="icon">⭐</div><h3>اتعلم من مستوى أعلى</h3>
+      <p>اختار شخص حاصل على <b>Very Good</b> أو <b>Excellent</b> وخد جلسة مدفوعة مع مشاركة الإيراد بين المدرس والمنصة.</p>
+      <span class="tag">PAID</span><span class="tag">Advanced Mentor</span>
+      <br><button class="primary clickable" style="margin-top:12px" onclick="openModal('mentors')">Find Advanced Mentors</button>
+    </div>
+    <div class="card">
+      <div class="icon">🏢</div>
+      <h3>إظهار البروفايل للشركات</h3>
+      <p>ادفع مرة واحدة لإظهار الـCareer Profile بتاعك في قائمة المواهب أمام الشركات.</p>
+      <span class="tag">ONE-TIME PAYMENT</span>
+      <br>
+      <button type="button" class="primary clickable" style="margin-top:12px" onclick="openProfileVisibility()">Show My Profile</button>
+    </div></div>
+</section>
+
+<section id="companies">
+<div class="container">
+  <div class="section-title"><h2>بوابة الشركات</h2><p>الشركات تقدر تبحث في المواهب وتوصل لأشخاص عندهم مهارات مثبتة.</p></div>
+  <div class="dashboard">
+    <div class="topline">
+      <div><h2 style="margin:0">Company Talent Portal</h2><span style="color:var(--muted)">Demo company account</span></div>
+      <button class="primary clickable" onclick="openModal('companies')">Open Talent Pool</button>
+    </div>
+    <div class="cards" style="margin-top:20px">
+      <div class="card"><div class="icon">🔎</div><h3>Search</h3><p>الشركات بتوصل للمواهب اللي هي عايزاها وتقدر تلاقي الشخص المناسب حسب احتياجاتها.</p></div>
+      <div class="card"><div class="icon">📊</div><h3>Verified Data</h3><p>نتائج الاختبارات وتاريخ آخر اختبار والتقييمات تظهر في الـProfile.</p></div>
+      <div class="card"><div class="icon">🤝</div><h3>Hire</h3><p>عند توظيف شخص من المنصة، الشركة تدفع Placement Fee.</p></div>
+    </div>
+    <button class="primary clickable" style="width:100%;margin-top:18px;padding:16px;font-size:18px" onclick="openModal('companies')">Search Talent</button>
+  </div>
+</div>
+</section>
+
+<section id="career">
+<div class="container">
+ <div class="section-title"><h2>Career Profile</h2><p>ملف واحد يجمع رحلتك التعليمية ويعرضها للشركات.</p></div>
+ <div class="dashboard">
+   <div class="topline">
+    <div><h2 style="margin:0">Ahmed Mohamed</h2><span style="color:var(--muted)">Student • Open to opportunities</span></div>
+    <button class="primary clickable" onclick="openModal('career')">Create Career Profile</button>
+   </div>
+   <div class="tabs">
+    <button class="tab active" onclick="showCareerTab('overview',this)">Overview</button>
+<button class="tab clickable" onclick="showCareerTab('skills',this)">Skills</button>
+<button class="tab clickable" onclick="showCareerTab('activity',this)">Activity</button>
+   </div>
+   <div class="profile">
+    <div class="profilebox">
+      <h3>Verified Skills</h3>
+      <div class="skillrow"><span>English</span><span class="level good">Good ✓</span></div>
+      <div class="skillrow"><span>Programming</span><span class="level vgood">Very Good ✓</span></div>
+      <div class="skillrow"><span>Graphic Design</span><span class="level excellent">Excellent ✓</span></div>
+    </div>
+    <div class="profilebox">
+      <h3>Learning Activity</h3>
+      <div class="skillrow"><span>ساعات التعليم</span><b>42h</b></div>
+      <div class="skillrow"><span>جلسات تم تدريسها</span><b>18</b></div>
+      <div class="skillrow"><span>جلسات تم أخذها</span><b>26</b></div>
+      <div class="skillrow"><span>متوسط التقييم</span><b>4.8 / 5 ⭐</b></div>
+    </div>
+   </div>
+   <div class="notice">🔄 يمكنك إعادة اختبار أي مهارة كل 3 شهور لتحديث مستواك وإظهار أحدث نتيجة للشركات.</div>
+ </div>
+</div>
+</section>
+
+</main>
+
+<footer>SkillSwap © 2026 — Learn. Teach. Grow.</footer>
+
+<div class="modal" id="modal">
+<div class="modalbox">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="modalContent"></div>
+</div>
+</div>
+
+<script>
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function scrollToId(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth'}); }
+
+const skills = ["Graphic Design","Spanish","Programming","English"];
+
+const people = [
+ {name:"Salma Adel",initials:"SA",skill:"Graphic Design",level:"Excellent",rating:"4.9",hours:"58h",last:"02 Aug 2026",bio:"Brand identity, UI design and visual systems."},
+ {name:"Mahmoud Ali",initials:"MA",skill:"Graphic Design",level:"Very Good",rating:"4.8",hours:"42h",last:"05 Aug 2026",bio:"Social media design, branding and Photoshop."},
+ {name:"Nour Omar",initials:"NO",skill:"Graphic Design",level:"Good",rating:"4.7",hours:"31h",last:"20 Jul 2026",bio:"Beginner-friendly design and visual composition."},
+ {name:"Lucia Garcia",initials:"LG",skill:"Spanish",level:"Excellent",rating:"4.9",hours:"64h",last:"01 Aug 2026",bio:"Spanish conversation, grammar and pronunciation."},
+ {name:"Daniel Torres",initials:"DT",skill:"Spanish",level:"Very Good",rating:"4.8",hours:"39h",last:"28 Jul 2026",bio:"Conversation practice and everyday Spanish."},
+ {name:"Karim Hassan",initials:"KH",skill:"Programming",level:"Very Good",rating:"4.8",hours:"46h",last:"06 Aug 2026",bio:"Python, web development and app development."},
+ {name:"Omar Mostafa",initials:"OM",skill:"Programming",level:"Good",rating:"4.7",hours:"31h",last:"20 Jul 2026",bio:"Beginner-friendly programming and problem solving."},
+ {name:"Yara Adel",initials:"YA",skill:"English",level:"Good",rating:"4.6",hours:"27h",last:"03 Aug 2026",bio:"Speaking and conversation practice."}
+];
+
+let selectedTalent = new Set();
+
+function openProfileVisibility(){
+  const modal=document.getElementById('modal');
+  const content=document.getElementById('modalContent');
+  if(!modal || !content) return;
+  content.innerHTML=`
+    <h2>💳 Profile Visibility</h2>
+    <p>ادفع مرة واحدة لإظهار الـCareer Profile بتاعك للشركات.</p>
+    <div class="notice">One-time payment</div>
+    <button type="button" class="primary clickable" onclick="profileVisibilitySuccess()">Pay Now</button>
+  `;
+  modal.classList.add('open');
+}
+
+function profileVisibilitySuccess(){
+  const content=document.getElementById('modalContent');
+  if(!content) return;
+  content.innerHTML=`
+    <h2>✅ Payment Successful</h2>
+    <div class="notice">Your profile loaded successfully</div>
+    <button type="button" class="primary clickable" onclick="closeModal()">Done</button>
+  `;
+}
+
+function openModal(type){
+  const c=document.getElementById('modalContent');
+  let html='';
+
+  if(type==='sameLevel'){
+    html=`<h2>🔄 اتعلم من نفس مستوايا</h2>
+    <p>اختار الكورس اللي عايز تتعلمه.</p>
+    <label>الكورس / المهارة</label>
+    <select id="sameSkill" onchange="renderSameLevel(this.value)">
+      ${skills.map(s=>`<option>${s}</option>`).join('')}
+    </select>
+    <div id="sameResults" style="margin-top:14px"></div>`;
+  }
+
+  else if(type==='mentors'){
+    html=`<h2>⭐ اتعلم من مستوى أعلى</h2>
+    <p>اختار الكورس اللي عايز تتعلمه من شخص مستواه أعلى منك.</p>
+    <label>الكورس / المهارة</label>
+    <select id="mentorSkill" onchange="renderMentors(this.value)">
+      ${skills.map(s=>`<option>${s}</option>`).join('')}
+    </select>
+    <div id="mentorResults" style="margin-top:14px"></div>`;
+  }
+
+  else if(type==='assessment'){
+    html=`<h2>🧠 ابدأ اختبار المهارة</h2>
+    <p>اختار المهارة اللي عايز تدخل اختبارها.</p>
+    <label>المهارة</label>
+    <select id="assessmentSkill">
+      ${skills.map(s=>`<option>${s}</option>`).join('')}
+    </select>
+    <div class="notice">تقدر تعيد اختبار كل مهارة مرة كل 3 شهور.</div>
+    <button class="primary clickable" onclick="startTest()">Start Assessment</button>`;
+  }
+
+  else if(type==='companies'){
+    html=`<h2>🏢 Company Talent Portal</h2>
+    <p>حدد الفلاتر ثم اضغط Find Candidates.</p>
+    <label>Skill</label>
+    <select id="companySkill">${skills.map(s=>`<option>${s}</option>`).join('')}</select>
+    <label>Minimum Level</label>
+    <select id="companyLevel">
+      <option>Very Good+</option><option>Excellent</option><option>Good+</option>
+    </select>
+    <button class="primary clickable" style="width:100%;margin-top:6px" onclick="showCandidates()">Find Candidates</button>
+    <div id="candidateArea"></div>`;
+  }
+
+  else if(type==='career'){
+    html=`<h2>📄 Create Career Profile</h2>
+    <p>اشتراك مرة واحدة لإنشاء Profile احترافي يظهر للشركات.</p>
+    <input placeholder="Full name">
+    <input placeholder="Main skill">
+    <div class="notice">Profile يشمل CV، نتائج الاختبارات، ساعات التعلم والتعليم والتقييمات.</div>
+    <button class="primary clickable" onclick="pay()">Create Profile — One-time fee</button>`;
+  }
+
+  else if(type==='login'){
+    html=`<h2>👤 My Profile</h2>
+    <div class="profilebox"><h3>Ahmed Mohamed</h3>
+    <p>English: Good • Programming: Very Good</p>
+    <p>Teaching: 42h • Learning: 26 sessions • Rating: 4.8⭐</p></div>`;
+  }
+
+  else if(type==='verified'){
+    html=`<h2>📊 Verified Skill Profile</h2>
+    <div class="profilebox">
+      <div class="skillrow"><span>Programming</span><b class="vgood">Very Good ✓</b></div>
+      <div class="skillrow"><span>English</span><b class="good">Good ✓</b></div>
+      <div class="skillrow"><span>Teaching Hours</span><b>42h</b></div>
+      <div class="skillrow"><span>Average Rating</span><b>4.8 ⭐</b></div>
+    </div>`;
+  }
+
+  c.innerHTML=html;
+  document.getElementById('modal').classList.add('open');
+
+  if(type==='sameLevel') renderSameLevel('Graphic Design');
+  if(type==='mentors') renderMentors('Graphic Design');
+}
+
+function renderSameLevel(skill){
+  const box=document.getElementById('sameResults'); if(!box)return;
+  const list=people.filter(p=>p.skill===skill && p.level==='Good');
+  box.innerHTML=list.length ? list.map(p=>`
+    <div class="option">
+      <div class="mentor"><div class="avatar">${p.initials}</div><div>
+        <b>${p.name}</b><br><span class="good">${p.skill} • ${p.level}</span><br>
+        ⭐ ${p.rating} • ${p.hours} teaching
+      </div></div>
+      <button class="primary clickable" style="margin-top:12px" onclick="bookFree('${p.name}','${skill}')">Start Free Skill Exchange</button>
+    </div>`).join('') :
+    `<div class="notice">مفيش شخص بنفس المستوى متاح حاليًا في ${skill}.</div>`;
+}
+
+function renderMentors(skill){
+  const box=document.getElementById('mentorResults'); if(!box)return;
+  const list=people.filter(p=>p.skill===skill && (p.level==='Very Good' || p.level==='Excellent'));
+  box.innerHTML=list.length ? list.map(p=>`
+    <div class="option">
+      <div class="mentor"><div class="avatar">${p.initials}</div><div>
+        <b>${p.name}</b><br><span class="${p.level==='Excellent'?'excellent':'vgood'}">${p.skill} • ${p.level}</span><br>
+        ⭐ ${p.rating} • ${p.hours} teaching
+      </div></div>
+      <button class="primary clickable" style="margin-top:12px" onclick="pay()">Book Paid Session</button>
+    </div>`).join('') :
+    `<div class="notice">مفيش مدرسين أعلى منك متاحين حاليًا في ${skill}.</div>`;
+}
+
+function bookFree(name,skill){
+  document.getElementById('modalContent').innerHTML=`<h2>🎉 Session Matched!</h2>
+  <div class="notice">تم حجز جلسة Skill Exchange مجانية مع <b>${name}</b>.</div>
+  <p>المهارة: <b>${skill}</b></p>
+  <button class="primary clickable" onclick="closeModal()">Done</button>`;
+}
+
+
+function pay(){
+  document.getElementById('modalContent').innerHTML=`<h2>✅ Demo Payment</h2>
+  <p>دي شاشة تجريبية للبرزنتيشن — مفيش دفع حقيقي.</p>
+  <div class="notice">Payment successful (Demo)</div>
+  <button class="primary clickable" onclick="closeModal()">Done</button>`;
+}
+
+function startTest(){
+  const skill=document.getElementById('assessmentSkill')?.value || 'English';
+  document.getElementById('modalContent').innerHTML=`<h2>📝 ${skill} Assessment</h2>
+  <p>السؤال 1 من 3</p>
+  <p><b>Choose the best answer:</b></p>
+  <button class="option clickable" style="width:100%;text-align:right" onclick="finishTest('${skill}')">Option A</button>
+  <button class="option clickable" style="width:100%;text-align:right" onclick="finishTest('${skill}')">Option B</button>
+  <button class="option clickable" style="width:100%;text-align:right" onclick="finishTest('${skill}')">Option C</button>`;
+}
+
+function finishTest(skill){
+  document.getElementById('modalContent').innerHTML=`<h2>🎉 Assessment Complete</h2>
+  <div class="notice">Your result: <b>Good</b></div>
+  <p>${skill} — تقدر تعيد الاختبار بعد 3 شهور.</p>
+  <button class="primary clickable" onclick="closeModal()">Continue</button>`;
+}
+
+function showCareerTab(tab,btn){
+  const tabs=btn.parentElement.querySelectorAll('.tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+
+  const profile=btn.parentElement.nextElementSibling;
+  if(!profile)return;
+
+  if(tab==='skills'){
+    profile.innerHTML=`<div class="profilebox">
+      <h3>Verified Skills</h3>
+      <div class="skillrow"><span>English</span><span class="level good">Good ✓</span></div>
+      <div class="skillrow"><span>Programming</span><span class="level vgood">Very Good ✓</span></div>
+      <div class="skillrow"><span>Graphic Design</span><span class="level excellent">Excellent ✓</span></div>
+    </div>`;
+  }else if(tab==='activity'){
+    profile.innerHTML=`<div class="profilebox">
+      <h3>Learning Activity</h3>
+      <div class="skillrow"><span>ساعات التعليم</span><b>42h</b></div>
+      <div class="skillrow"><span>جلسات تم تدريسها</span><b>18</b></div>
+      <div class="skillrow"><span>جلسات تم أخذها</span><b>26</b></div>
+      <div class="skillrow"><span>متوسط التقييم</span><b>4.8 / 5 ⭐</b></div>
+    </div>`;
+  }else{
+    profile.innerHTML=`<div class="profilebox">
+      <h3>Verified Skills</h3>
+      <div class="skillrow"><span>English</span><span class="level good">Good ✓</span></div>
+      <div class="skillrow"><span>Programming</span><span class="level vgood">Very Good ✓</span></div>
+      <div class="skillrow"><span>Graphic Design</span><span class="level excellent">Excellent ✓</span></div>
+    </div>
+    <div class="profilebox">
+      <h3>Learning Activity</h3>
+      <div class="skillrow"><span>ساعات التعليم</span><b>42h</b></div>
+      <div class="skillrow"><span>جلسات تم تدريسها</span><b>18</b></div>
+      <div class="skillrow"><span>جلسات تم أخذها</span><b>26</b></div>
+      <div class="skillrow"><span>متوسط التقييم</span><b>4.8 / 5 ⭐</b></div>
+    </div>`;
+  }
+}
+
+function showCandidates(){
+  selectedTalent.clear();
+  const skill=document.getElementById('companySkill').value;
+  const min=document.getElementById('companyLevel').value.replace('+','');
+  const rank={Good:1,'Very Good':2,Excellent:3};
+  const list=people.filter(p=>p.skill===skill && rank[p.level]>=rank[min]);
+  const area=document.getElementById('candidateArea');
+
+  if(!list.length){
+    area.innerHTML=`<div class="notice" style="margin-top:15px">مفيش مرشحين مطابقين للفلاتر دي.</div>`;
+    return;
+  }
+
+  area.innerHTML=`<div style="margin-top:18px">
+    <h3>Candidates</h3>
+    ${list.map(p=>`
+      <div class="option" style="position:relative;padding-left:58px;cursor:pointer" onclick="openCandidate('${p.name}')">
+        <button class="selectBox clickable" onclick="event.stopPropagation();toggleTalent('${p.name}',this)"
+          style="position:absolute;left:14px;top:18px;width:30px;height:30px;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:19px">□</button>
+        <div class="mentor"><div class="avatar">${p.initials}</div><div>
+          <b>${p.name}</b><br>
+          <span class="${p.level==='Excellent'?'excellent':p.level==='Very Good'?'vgood':'good'}">${p.skill} • ${p.level}</span><br>
+          ⭐ ${p.rating} • ${p.hours} teaching
+        </div></div>
+      </div>`).join('')}
+    <button class="primary clickable" style="width:100%;margin-top:12px;padding:15px;font-size:17px" onclick="hireSelectedCandidate()">Hire Selected Candidate</button>
+  </div>`;
+}
+
+function toggleTalent(name,btn){
+  if(selectedTalent.has(name)){ selectedTalent.delete(name); btn.textContent='□'; }
+  else { selectedTalent.add(name); btn.textContent='✓'; }
+}
+
+function openCandidate(name){
+  const p=people.find(x=>x.name===name); if(!p)return;
+  document.getElementById('modalContent').innerHTML=`<h2>👤 ${p.name}</h2>
+  <div class="profilebox">
+    <div class="mentor"><div class="avatar">${p.initials}</div><div>
+      <b>${p.name}</b><br><span class="${p.level==='Excellent'?'excellent':p.level==='Very Good'?'vgood':'good'}">${p.skill} • ${p.level} ✓</span>
+    </div></div>
+    <p style="color:var(--muted);line-height:1.7">${p.bio}</p>
+    <div class="skillrow"><span>Skill</span><b>${p.skill}</b></div>
+    <div class="skillrow"><span>Assessment</span><b>${p.level}</b></div>
+    <div class="skillrow"><span>Average Rating</span><b>${p.rating} ⭐</b></div>
+    <div class="skillrow"><span>Teaching Hours</span><b>${p.hours}</b></div>
+    <div class="skillrow"><span>Last Assessment</span><b>${p.last}</b></div>
+  </div>
+  <button class="secondary clickable" onclick="openModal('companies')">← Back</button>`;
+}
+
+function hireSelectedCandidate(){
+  if(selectedTalent.size===0){
+    document.getElementById('modalContent').innerHTML=`<h2>⚠️ Choose a candidate</h2>
+    <p>اختار مرشح واحد على الأقل من مربع □ بجانب اسمه.</p>
+    <button class="secondary clickable" onclick="openModal('companies')">Back to Candidates</button>`;
+    return;
+  }
+  document.getElementById('modalContent').innerHTML=`<h2>✅ Hire Successfully</h2>
+  <div class="notice">تم إرسال طلب التوظيف بنجاح.</div>
+  <p>Selected: <b>${Array.from(selectedTalent).join(', ')}</b></p>
+  <button class="primary clickable" onclick="closeModal()">Done</button>`;
+}
+</script>
+<div id="toast" class="toast"></div>
+</body>
+</html>
